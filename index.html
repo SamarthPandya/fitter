@@ -1,30 +1,32 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <style>
     :root {
-      --bg: #d4d6da;
-      --surface: #c2c5ca;
-      --border: #8d929b;
-      --text: #111316;
-      --muted: #464b54;
-      --accent: #525760;
-      --accent-fg: #f2f3f5;
-      --grid: #adb2ba;
+      --bg: #c6cad0;
+      --surface: #b5bac2;
+      --border: #7b828d;
+      --text: #14171c;
+      --muted: #3c424d;
+      --phosphor: #14171c;
+      --accent: #474e59;
+      --accent-fg: #eef0f3;
+      --grid: #9ea4ae;
     }
 
     [data-theme="dark"] {
-      --bg: #141619;
-      --surface: #1f2227;
-      --border: #3d424b;
-      --text: #e6e8ec;
-      --muted: #9aa0aa;
-      --accent: #585e68;
-      --accent-fg: #f3f4f6;
-      --grid: #2c3037;
+      --bg: #050d05;
+      --surface: #091509;
+      --border: #193819;
+      --text: #48be56;
+      --muted: #2d7d38;
+      --phosphor: #48be56;
+      --accent: #8f9e2b;
+      --accent-fg: #080f05;
+      --grid: #112611;
     }
 
     * {
@@ -33,17 +35,24 @@
       padding: 0;
     }
 
+    html,
+    body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
     body {
       background: var(--bg);
       color: var(--text);
-      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
-      font-size: 14px;
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 13px;
       line-height: 1.4;
-      padding: 12px;
+      padding: 10px;
       -webkit-font-smoothing: antialiased;
+      min-height: 100dvh;
     }
 
-    @media (min-width: 1024px) and (orientation: landscape) {
+    @media (min-width: 1100px) and (orientation: landscape) {
       body {
         padding: 20px;
       }
@@ -55,14 +64,15 @@
     }
 
     .app {
+      width: 100%;
       max-width: 1200px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
-    @media (min-width: 1024px) and (orientation: landscape) {
+    @media (min-width: 1100px) and (orientation: landscape) {
       .app {
         gap: 18px;
       }
@@ -71,19 +81,27 @@
     .panel {
       border: 1px solid var(--border);
       background: var(--surface);
-      border-radius: 6px;
-      padding: 12px;
+      border-radius: 8px;
+      padding: 10px 12px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 9px;
       min-width: 0;
     }
 
-    @media (min-width: 1024px) and (orientation: landscape) {
+    @media (min-width: 1100px) and (orientation: landscape) {
       .panel {
         padding: 16px;
         gap: 16px;
       }
+    }
+
+    .box-title {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
     }
 
     .top-row {
@@ -98,104 +116,111 @@
       display: flex;
       align-items: center;
       gap: 14px;
-      font-size: 13px;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       color: var(--muted);
+      flex-wrap: wrap;
     }
 
     .top-metrics strong.num {
-      color: var(--text);
+      color: var(--phosphor);
       font-size: 14px;
+      font-weight: 600;
     }
 
-    .btn {
+    .theme-btn {
+      width: 26px;
+      height: 26px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       background: var(--bg);
-      color: var(--text);
       border: 1px solid var(--border);
-      padding: 6px 10px;
-      font-size: 12px;
-      font-weight: 500;
+      border-radius: 50%;
       cursor: pointer;
-      border-radius: 4px;
       touch-action: manipulation;
+      flex-shrink: 0;
     }
 
-    .btn:hover {
-      border-color: var(--text);
+    .theme-btn:hover {
+      border-color: var(--phosphor);
+    }
+
+    .split-circle {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      border: 1px solid var(--phosphor);
+      background: linear-gradient(90deg, var(--phosphor) 0%, var(--phosphor) 50%, var(--bg) 50%, var(--bg) 100%);
+      display: block;
     }
 
     .top-inputs {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
+      gap: 8px;
       align-items: end;
     }
 
-    @media (min-width: 680px) {
+    @media (min-width: 600px) {
       .top-inputs {
         grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 14px;
+        gap: 10px;
       }
     }
 
     .main-grid {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
-      gap: 12px;
+      gap: 10px;
     }
 
-    @media (min-width: 1024px) and (orientation: landscape) {
+    @media (min-width: 1100px) and (orientation: landscape) {
       .main-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 18px;
       }
     }
 
-    .controls-row {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      align-items: end;
-    }
-
-    .controls-row.single {
-      grid-template-columns: minmax(0, 1fr);
-    }
-
-    @media (min-width: 480px) {
-      .controls-row.single {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
+    .controls-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
 
     .field {
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 4px;
       min-width: 0;
     }
 
     .field label {
-      font-size: 12px;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
       color: var(--muted);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      min-height: 16px;
+      min-height: 14px;
     }
 
     input[type="number"] {
       width: 100%;
       min-width: 0;
-      height: 36px;
+      height: 32px;
       background: var(--bg);
-      color: var(--text);
+      color: var(--phosphor);
       border: 1px solid var(--border);
-      border-radius: 4px;
+      border-radius: 6px;
       padding: 0 8px;
       font-size: 16px;
     }
 
-    @media (min-width: 1024px) and (orientation: landscape) {
+    @media (min-width: 1100px) and (orientation: landscape) {
       input[type="number"] {
         height: 38px;
         padding: 0 10px;
@@ -204,24 +229,31 @@
     }
 
     input[type="number"]:focus {
-      outline: 1px solid var(--text);
-      border-color: var(--text);
+      outline: 1px solid var(--phosphor);
+      border-color: var(--phosphor);
     }
 
     .seg {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
       border: 1px solid var(--border);
-      border-radius: 4px;
+      border-radius: 6px;
       overflow: hidden;
       background: var(--bg);
-      height: 36px;
+      height: 32px;
     }
 
-    @media (min-width: 1024px) and (orientation: landscape) {
+    @media (min-width: 1100px) and (orientation: landscape) {
       .seg {
-        height: 38px;
+        height: 36px;
       }
+    }
+
+    .seg.cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .seg.cols-6 {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
     }
 
     .seg button {
@@ -229,12 +261,16 @@
       border-right: 1px solid var(--border);
       background: transparent;
       color: var(--muted);
-      font-size: 12px;
-      font-weight: 500;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
       cursor: pointer;
       touch-action: manipulation;
       padding: 0 2px;
       min-width: 0;
+      font-variant-numeric: tabular-nums;
     }
 
     .seg button:last-child {
@@ -252,35 +288,38 @@
       gap: 8px;
     }
 
-    @media (min-width: 520px) {
-      .out-grid.four {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
+    @media (min-width: 480px) {
+      .out-grid.three {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
       }
     }
 
     .kv {
       background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 4px;
-      padding: 8px 10px;
+      border-radius: 6px;
+      padding: 6px 9px;
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 2px;
       min-width: 0;
     }
 
     .kv .k {
-      font-size: 11px;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
       color: var(--muted);
     }
 
     .kv .v {
       font-size: 13px;
       font-weight: 600;
+      color: var(--phosphor);
       word-break: break-word;
     }
 
-    @media (min-width: 1024px) and (orientation: landscape) {
+    @media (min-width: 1100px) and (orientation: landscape) {
       .kv .v {
         font-size: 14px;
       }
@@ -289,11 +328,11 @@
     .plot-box {
       background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 4px;
-      padding: 10px;
+      border-radius: 6px;
+      padding: 8px 10px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
       min-width: 0;
     }
 
@@ -301,18 +340,24 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 12px;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       color: var(--muted);
       gap: 8px;
     }
 
+    .plot-top .num {
+      color: var(--phosphor);
+    }
+
     canvas {
       width: 100%;
-      height: 155px;
+      height: 118px;
       display: block;
     }
 
-    @media (min-width: 1024px) and (orientation: landscape) {
+    @media (min-width: 1100px) and (orientation: landscape) {
       canvas {
         height: 185px;
       }
@@ -331,73 +376,86 @@
     <div class="panel">
       <div class="top-row">
         <div class="top-metrics">
-          <span>sum = <strong class="num" id="pctSum">100%</strong></span>
-          <span>c = <strong class="num" id="cEval">0</strong></span>
+          <span>sum = <strong class="num" id="pctSum">100.00%</strong></span>
+          <span>cmn = <strong class="num" id="cmnEval">0.50</strong></span>
+          <span>c = <strong class="num" id="cEval">0.50</strong></span>
         </div>
-        <button class="btn" id="themeBtn" type="button">dark</button>
+        <button class="theme-btn" id="themeBtn" type="button" aria-label="theme">
+          <span class="split-circle"></span>
+        </button>
       </div>
 
       <div class="top-inputs">
         <div class="field">
           <label for="tot">tot</label>
-          <input class="num" id="tot" type="number" step="any" value="100">
+          <input class="num" id="tot" type="number" step="any" value="1">
         </div>
         <div class="field">
           <label for="pCmn">cmn %</label>
-          <input class="num" id="pCmn" type="number" step="any" value="30">
+          <input class="num" id="pCmn" type="number" step="any" value="50">
         </div>
         <div class="field">
           <label for="pRvc">rvc %</label>
-          <input class="num" id="pRvc" type="number" step="any" value="40">
+          <input class="num" id="pRvc" type="number" step="any" value="30">
         </div>
         <div class="field">
           <label for="pDc">dc %</label>
-          <input class="num" id="pDc" type="number" step="any" value="30">
+          <input class="num" id="pDc" type="number" step="any" value="20">
         </div>
       </div>
     </div>
 
     <div class="main-grid">
       <div class="panel">
-        <div class="controls-row">
+        <div class="box-title">rvc</div>
+
+        <div class="controls-stack">
           <div class="field">
             <label>mode</label>
-            <div class="seg" id="modeSeg">
+            <div class="seg cols-3" id="modeSeg">
               <button type="button" data-val="lin">lin</button>
               <button type="button" data-val="sig" class="active">sig</button>
               <button type="button" data-val="exp">exp</button>
             </div>
           </div>
-          <div class="field" id="rvcSlopeWrap">
-            <label>steepness</label>
-            <div class="seg" id="rvcSlopeSeg">
-              <button type="button" data-val="sub">sub</button>
-              <button type="button" data-val="std" class="active">std</button>
-              <button type="button" data-val="sup">sup</button>
+          <div class="field" id="rvcLamWrap">
+            <label>&lambda;</label>
+            <div class="seg cols-6" id="rvcLamSeg">
+              <button type="button" data-val="0.3">0.3</button>
+              <button type="button" data-val="0.5">0.5</button>
+              <button type="button" data-val="1" class="active">1</button>
+              <button type="button" data-val="1.3">1.3</button>
+              <button type="button" data-val="1.5">1.5</button>
+              <button type="button" data-val="2">2</button>
             </div>
           </div>
         </div>
 
-        <div class="out-grid four" id="rvcOut"></div>
+        <div class="out-grid three" id="rvcOut"></div>
 
         <div class="plot-box">
           <div class="plot-top">
             <span>rvc(R)</span>
-            <span class="num" id="rVal">R=25.00</span>
+            <span class="num" id="rVal">R=0.00</span>
           </div>
           <canvas id="rvcCanvas"></canvas>
-          <input id="rSlider" type="range" min="0" max="50" step="1" value="25">
+          <input id="rSlider" type="range" min="0" max="10" step="0.05" value="0">
         </div>
       </div>
 
       <div class="panel">
-        <div class="controls-row single">
+        <div class="box-title">dc</div>
+
+        <div class="controls-stack">
           <div class="field">
-            <label>steepness</label>
-            <div class="seg" id="dcSlopeSeg">
-              <button type="button" data-val="sub">sub</button>
-              <button type="button" data-val="std" class="active">std</button>
-              <button type="button" data-val="sup">sup</button>
+            <label>&lambda;</label>
+            <div class="seg cols-6" id="dcLamSeg">
+              <button type="button" data-val="0.3">0.3</button>
+              <button type="button" data-val="0.5">0.5</button>
+              <button type="button" data-val="1" class="active">1</button>
+              <button type="button" data-val="1.3">1.3</button>
+              <button type="button" data-val="1.5">1.5</button>
+              <button type="button" data-val="2">2</button>
             </div>
           </div>
         </div>
@@ -407,29 +465,28 @@
         <div class="plot-box">
           <div class="plot-top">
             <span>dc(U)</span>
-            <span class="num" id="uVal">U=0.50</span>
+            <span class="num" id="uVal">U=0.00</span>
           </div>
           <canvas id="dcCanvas"></canvas>
-          <input id="uSlider" type="range" min="0" max="1" step="0.005" value="0.5">
+          <input id="uSlider" type="range" min="0" max="1" step="0.005" value="0">
         </div>
       </div>
     </div>
   </div>
 
   <script>
-    const R_MAX = 50;
-
     const state = {
-      tot: 100,
-      pCmn: 30,
-      pRvc: 40,
-      pDc: 30,
+      tot: 1,
+      pCmn: 50,
+      pRvc: 30,
+      pDc: 20,
       mode: "sig",
-      rvcSlope: "std",
-      dcSlope: "std",
-      R: 25,
-      U: 0.5,
-      theme: "light"
+      rvcLam: 1,
+      dcLam: 1,
+      R: 0,
+      rSpan: 10,
+      U: 0,
+      theme: "dark"
     };
 
     const el = {
@@ -438,6 +495,7 @@
       pRvc: document.getElementById("pRvc"),
       pDc: document.getElementById("pDc"),
       pctSum: document.getElementById("pctSum"),
+      cmnEval: document.getElementById("cmnEval"),
       cEval: document.getElementById("cEval"),
       rvcOut: document.getElementById("rvcOut"),
       dcOut: document.getElementById("dcOut"),
@@ -455,12 +513,6 @@
       if (active && active.tagName === "INPUT" && active.type === "number") {
         active.blur();
       }
-    }
-
-    function lamFromSlope(s) {
-      if (s === "sub") return 0.5;
-      if (s === "sup") return 2.0;
-      return 1.0;
     }
 
     function evalRvc(R, mode, s, lam, alpha) {
@@ -485,21 +537,12 @@
       const alpha = tot * (pRvc / 100);
       const targetDc = tot * (pDc / 100);
 
-      const dcLam = lamFromSlope(state.dcSlope);
+      const dcLam = Number(state.dcLam) || 1;
       const dcDenom = Math.exp(dcLam) - 1;
       const dcS = Math.abs(dcDenom) > 1e-12 ? targetDc / dcDenom : 0;
 
-      const rvcLam = state.mode === "lin" ? 1 : lamFromSlope(state.rvcSlope);
-      let rvcS = 0;
-      if (state.mode === "lin") {
-        rvcS = alpha / R_MAX;
-      } else if (state.mode === "sig") {
-        const denom = Math.tanh((rvcLam * R_MAX) / 2);
-        rvcS = Math.abs(denom) > 1e-12 ? alpha / denom : alpha;
-      } else {
-        const denom = Math.exp(rvcLam * R_MAX) - 1;
-        rvcS = Math.abs(denom) > 1e-12 ? alpha / denom : 0;
-      }
+      const rvcLam = Number(state.rvcLam) || 1;
+      const rvcS = alpha;
 
       const rvcAtR = evalRvc(state.R, state.mode, rvcS, rvcLam, alpha);
       const dcAtU = evalDc(state.U, dcS, dcLam);
@@ -520,17 +563,15 @@
     }
 
     function fmt(n) {
-      if (!Number.isFinite(n)) return "0";
-      if (Math.abs(n) >= 1000) return n.toFixed(2);
-      if (Math.abs(n) >= 1) return n.toFixed(4).replace(/\.?0+$/, "");
-      return n.toPrecision(4);
+      if (!Number.isFinite(n)) return "0.00";
+      return n.toFixed(2);
     }
 
-    function drawCurve(canvas, fn, xMin, xMax, xCur, yMaxHint) {
+    function drawCurve(canvas, fn, xMin, xMax, xCur, yMaxHint, boundLine = null) {
       const dpr = window.devicePixelRatio || 1;
       const rect = canvas.getBoundingClientRect();
       const w = Math.max(160, rect.width);
-      const h = Math.max(120, rect.height);
+      const h = Math.max(100, rect.height);
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
 
@@ -539,14 +580,15 @@
 
       const styles = getComputedStyle(document.documentElement);
       const gridCol = styles.getPropertyValue("--grid").trim();
-      const textCol = styles.getPropertyValue("--text").trim();
+      const phosphorCol = styles.getPropertyValue("--phosphor").trim();
       const mutedCol = styles.getPropertyValue("--muted").trim();
+      const accentCol = styles.getPropertyValue("--accent").trim();
 
-      const pad = { l: 42, r: 12, t: 12, b: 22 };
+      const pad = { l: 48, r: 12, t: 10, b: 20 };
       const pw = w - pad.l - pad.r;
       const ph = h - pad.t - pad.b;
 
-      const steps = 180;
+      const steps = 240;
       let maxY = yMaxHint || 0;
       const pts = [];
       for (let i = 0; i <= steps; i++) {
@@ -567,18 +609,31 @@
         ctx.stroke();
       }
 
+      if (boundLine !== null && Number.isFinite(boundLine) && boundLine > 0) {
+        const by = pad.t + ph - (Math.min(maxY, boundLine) / maxY) * ph;
+        ctx.save();
+        ctx.strokeStyle = mutedCol;
+        ctx.lineWidth = 1;
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        ctx.moveTo(pad.l, by);
+        ctx.lineTo(pad.l + pw, by);
+        ctx.stroke();
+        ctx.restore();
+      }
+
       ctx.fillStyle = mutedCol;
       ctx.font = '10px ui-monospace, "SF Mono", Menlo, monospace';
       ctx.textAlign = "right";
       ctx.fillText(fmt(maxY), pad.l - 5, pad.t + 8);
-      ctx.fillText("0", pad.l - 5, pad.t + ph);
+      ctx.fillText(fmt(0), pad.l - 5, pad.t + ph);
 
       ctx.textAlign = "left";
-      ctx.fillText(fmt(xMin), pad.l, h - 5);
+      ctx.fillText(fmt(xMin), pad.l, h - 4);
       ctx.textAlign = "right";
-      ctx.fillText(fmt(xMax), pad.l + pw, h - 5);
+      ctx.fillText(fmt(xMax), pad.l + pw, h - 4);
 
-      ctx.strokeStyle = textCol;
+      ctx.strokeStyle = phosphorCol;
       ctx.lineWidth = 1.75;
       ctx.beginPath();
       pts.forEach((p, idx) => {
@@ -593,9 +648,9 @@
       const cx = pad.l + ((xCur - xMin) / (xMax - xMin || 1)) * pw;
       const cy = pad.t + ph - (Math.max(0, curY) / maxY) * ph;
 
-      ctx.fillStyle = textCol;
+      ctx.fillStyle = accentCol;
       ctx.beginPath();
-      ctx.arc(cx, cy, 3.5, 0, Math.PI * 2);
+      ctx.arc(cx, cy, 3.8, 0, Math.PI * 2);
       ctx.fill();
     }
 
@@ -603,10 +658,10 @@
       const res = solve();
 
       el.pctSum.textContent = `${fmt(res.pctSum)}%`;
+      el.cmnEval.textContent = fmt(res.cmn);
       el.cEval.textContent = fmt(res.cTotal);
 
       el.rvcOut.innerHTML = [
-        ["cmn", res.cmn],
         ["edge scale", res.rvcS],
         ["\u03BB", res.rvcLam],
         ["bound", res.alpha]
@@ -621,20 +676,21 @@
         .map(([k, v]) => `<div class="kv"><span class="k">${k}</span><span class="v num">${fmt(v)}</span></div>`)
         .join("");
 
-      el.rSlider.max = String(R_MAX);
-      el.rSlider.step = "0.25";
-      if (state.R > R_MAX) state.R = R_MAX;
+      el.rSlider.max = String(state.rSpan);
+      el.rSlider.step = String(state.rSpan / 200);
+      if (state.R > state.rSpan) state.R = state.rSpan;
       el.rSlider.value = state.R;
 
-      el.rVal.textContent = `R=${state.R.toFixed(2)} \u2192 ${fmt(res.rvcAtR)}`;
-      el.uVal.textContent = `U=${state.U.toFixed(2)} \u2192 ${fmt(res.dcAtU)}`;
+      el.rVal.textContent = `R=${fmt(state.R)} \u2192 ${fmt(res.rvcAtR)}`;
+      el.uVal.textContent = `U=${fmt(state.U)} \u2192 ${fmt(res.dcAtU)}`;
 
       drawCurve(
         el.rvcCanvas,
         (r) => evalRvc(r, state.mode, res.rvcS, res.rvcLam, res.alpha),
         0,
-        R_MAX,
+        state.rSpan,
         state.R,
+        res.alpha,
         res.alpha
       );
 
@@ -648,21 +704,21 @@
       );
     }
 
-    function bindSeg(id, key) {
+    function bindSeg(id, key, isNum = false) {
       const box = document.getElementById(id);
       box.addEventListener("click", (e) => {
         const btn = e.target.closest("button[data-val]");
         if (!btn) return;
         blurInput();
-        state[key] = btn.dataset.val;
+        state[key] = isNum ? Number(btn.dataset.val) : btn.dataset.val;
         box.querySelectorAll("button").forEach((b) => b.classList.toggle("active", b === btn));
         render();
       });
     }
 
-    bindSeg("modeSeg", "mode");
-    bindSeg("rvcSlopeSeg", "rvcSlope");
-    bindSeg("dcSlopeSeg", "dcSlope");
+    bindSeg("modeSeg", "mode", false);
+    bindSeg("rvcLamSeg", "rvcLam", true);
+    bindSeg("dcLamSeg", "dcLam", true);
 
     ["tot", "pCmn", "pRvc", "pDc"].forEach((k) => {
       el[k].addEventListener("input", () => {
@@ -688,7 +744,6 @@
       blurInput();
       state.theme = state.theme === "light" ? "dark" : "light";
       document.documentElement.setAttribute("data-theme", state.theme);
-      el.themeBtn.textContent = state.theme === "light" ? "dark" : "light";
       render();
     });
 
