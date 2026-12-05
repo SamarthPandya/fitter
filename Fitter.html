@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    :root {
+      --bg: #d4d6da;
+      --surface: #c2c5ca;
+      --border: #8d929b;
+      --text: #111316;
+      --muted: #464b54;
+      --accent: #525760;
+      --accent-fg: #f2f3f5;
+      --grid: #adb2ba;
+    }
+
+    [data-theme="dark"] {
+      --bg: #141619;
+      --surface: #1f2227;
+      --border: #3d424b;
+      --text: #e6e8ec;
+      --muted: #9aa0aa;
+      --accent: #585e68;
+      --accent-fg: #f3f4f6;
+      --grid: #2c3037;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      padding: 20px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .num {
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .app {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .panel {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 6px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .top-metrics {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .top-metrics strong.num {
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .btn {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      border-radius: 4px;
+      touch-action: manipulation;
+    }
+
+    .btn:hover {
+      border-color: var(--text);
+    }
+
+    .top-inputs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 14px;
+      align-items: end;
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 820px) {
+      .main-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .controls-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 14px;
+      align-items: end;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 18px;
+    }
+
+    input[type="number"] {
+      width: 100%;
+      height: 38px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0 10px;
+      font-size: 14px;
+    }
+
+    input[type="number"]:focus {
+      outline: 1px solid var(--text);
+      border-color: var(--text);
+    }
+
+    .seg {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      background: var(--bg);
+      height: 38px;
+    }
+
+    .seg button {
+      border: none;
+      border-right: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .seg button:last-child {
+      border-right: none;
+    }
+
+    .seg button.active {
+      background: var(--accent);
+      color: var(--accent-fg);
+    }
+
+    .out-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: 10px;
+    }
+
+    .kv {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .kv .k {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .kv .v {
+      font-size: 14px;
+      font-weight: 600;
+      word-break: break-word;
+    }
+
+    .plot-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .plot-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    canvas {
+      width: 100%;
+      height: 185px;
+      display: block;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .disabled-field {
+      opacity: 0.4;
+      pointer-events: none;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+    <div class="panel">
+      <div class="top-row">
+        <div class="top-metrics">
+          <span>sum <strong class="num" id="pctSum">100%</strong></span>
+          <span>c <strong class="num" id="cEval">0</strong></span>
+        </div>
+        <button class="btn" id="themeBtn" type="button">dark</button>
+      </div>
+
+      <div class="top-inputs">
+        <div class="field">
+          <label for="tot">tot</label>
+          <input class="num" id="tot" type="number" step="any" value="100">
+        </div>
+        <div class="field">
+          <label for="pCmn">cmn %</label>
+          <input class="num" id="pCmn" type="number" step="any" value="30">
+        </div>
+        <div class="field">
+          <label for="pRvc">rvc %</label>
+          <input class="num" id="pRvc" type="number" step="any" value="40">
+        </div>
+        <div class="field">
+          <label for="pDc">dc %</label>
+          <input class="num" id="pDc" type="number" step="any" value="30">
+        </div>
+      </div>
+    </div>
+
+    <div class="main-grid">
+      <div class="panel">
+        <div class="controls-row">
+          <div class="field">
+            <label>mode</label>
+            <div class="seg" id="modeSeg">
+              <button type="button" data-val="lin">lin</button>
+              <button type="button" data-val="sig" class="active">sig</button>
+              <button type="button" data-val="exp">exp</button>
+            </div>
+          </div>
+          <div class="field" id="rvcSlopeWrap">
+            <label>rvc_s</label>
+            <div class="seg" id="rvcSlopeSeg">
+              <button type="button" data-val="sub">sub</button>
+              <button type="button" data-val="std" class="active">std</button>
+              <button type="button" data-val="sup">sup</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="out-grid" id="rvcOut"></div>
+
+        <div class="plot-box">
+          <div class="plot-top">
+            <span>rvc(R)</span>
+            <span class="num" id="rVal">R=0.50</span>
+          </div>
+          <canvas id="rvcCanvas"></canvas>
+          <input id="rSlider" type="range" min="0" max="1" step="0.005" value="0.5">
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="controls-row">
+          <div class="field">
+            <label>dc_s</label>
+            <div class="seg" id="dcSlopeSeg">
+              <button type="button" data-val="sub">sub</button>
+              <button type="button" data-val="std" class="active">std</button>
+              <button type="button" data-val="sup">sup</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="out-grid" id="dcOut"></div>
+
+        <div class="plot-box">
+          <div class="plot-top">
+            <span>dc(U)</span>
+            <span class="num" id="uVal">U=0.50</span>
+          </div>
+          <canvas id="dcCanvas"></canvas>
+          <input id="uSlider" type="range" min="0" max="1" step="0.005" value="0.5">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const state = {
+      tot: 100,
+      pCmn: 30,
+      pRvc: 40,
+      pDc: 30,
+      mode: "sig",
+      rvcSlope: "std",
+      dcSlope: "std",
+      R: 0.5,
+      U: 0.5,
+      theme: "light"
+    };
+
+    const el = {
+      tot: document.getElementById("tot"),
+      pCmn: document.getElementById("pCmn"),
+      pRvc: document.getElementById("pRvc"),
+      pDc: document.getElementById("pDc"),
+      rvcSlopeWrap: document.getElementById("rvcSlopeWrap"),
+      pctSum: document.getElementById("pctSum"),
+      cEval: document.getElementById("cEval"),
+      rvcOut: document.getElementById("rvcOut"),
+      dcOut: document.getElementById("dcOut"),
+      themeBtn: document.getElementById("themeBtn"),
+      rSlider: document.getElementById("rSlider"),
+      uSlider: document.getElementById("uSlider"),
+      rVal: document.getElementById("rVal"),
+      uVal: document.getElementById("uVal"),
+      rvcCanvas: document.getElementById("rvcCanvas"),
+      dcCanvas: document.getElementById("dcCanvas")
+    };
+
+    function lamFromSlope(s) {
+      if (s === "sub") return 0.5;
+      if (s === "sup") return 2.0;
+      return 1.0;
+    }
+
+    function evalRvc(R, mode, s, lam, alpha) {
+      const r = Math.max(0, R);
+      if (mode === "lin") return Math.min(alpha, s * r);
+      if (mode === "sig") return Math.min(alpha, s * Math.tanh((lam * r) / 2));
+      return Math.min(alpha, s * (Math.exp(lam * r) - 1));
+    }
+
+    function evalDc(U, s, lam) {
+      const u = Math.min(1, Math.max(0, U));
+      return s * (Math.exp(lam * u) - 1);
+    }
+
+    function getRvcMaxR(mode, s, lam, alpha) {
+      if (alpha <= 0 || s <= 0) return 0;
+      if (mode === "lin") {
+        return alpha / s;
+      }
+      if (mode === "sig") {
+        const ratio = Math.min(0.999999, alpha / s);
+        return (2 / Math.max(1e-9, lam)) * Math.atanh(ratio);
+      }
+      const arg = Math.max(1.000001, alpha / s + 1);
+      return Math.log(arg) / Math.max(1e-9, lam);
+    }
+
+    function solve() {
+      const tot = Number(state.tot) || 0;
+      const pCmn = Number(state.pCmn) || 0;
+      const pRvc = Number(state.pRvc) || 0;
+      const pDc = Number(state.pDc) || 0;
+
+      const cmn = tot * (pCmn / 100);
+      const alpha = tot * (pRvc / 100);
+      const targetDc = tot * (pDc / 100);
+
+      const dcLam = lamFromSlope(state.dcSlope);
+      const dcDenom = Math.exp(dcLam) - 1;
+      const dcS = Math.abs(dcDenom) > 1e-12 ? targetDc / dcDenom : 0;
+
+      let rvcS = alpha;
+      let rvcLam = state.mode === "lin" ? 1 : lamFromSlope(state.rvcSlope);
+
+      const rvcAtR = evalRvc(state.R, state.mode, rvcS, rvcLam, alpha);
+      const dcAtU = evalDc(state.U, dcS, dcLam);
+      const cTotal = cmn + rvcAtR + dcAtU;
+
+      return {
+        pctSum: pCmn + pRvc + pDc,
+        cmn,
+        rvcS,
+        rvcLam,
+        alpha,
+        dcS,
+        dcLam,
+        rvcAtR,
+        dcAtU,
+        cTotal
+      };
+    }
+
+    function fmt(n) {
+      if (!Number.isFinite(n)) return "0";
+      if (Math.abs(n) >= 1000) return n.toFixed(2);
+      if (Math.abs(n) >= 1) return n.toFixed(4).replace(/\.?0+$/, "");
+      return n.toPrecision(4);
+    }
+
+    function drawCurve(canvas, fn, xMin, xMax, xCur, yMaxHint) {
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      const w = Math.max(200, rect.width);
+      const h = Math.max(120, rect.height);
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+
+      const ctx = canvas.getContext("2d");
+      ctx.scale(dpr, dpr);
+
+      const styles = getComputedStyle(document.documentElement);
+      const gridCol = styles.getPropertyValue("--grid").trim();
+      const textCol = styles.getPropertyValue("--text").trim();
+      const mutedCol = styles.getPropertyValue("--muted").trim();
+
+      const pad = { l: 42, r: 12, t: 12, b: 22 };
+      const pw = w - pad.l - pad.r;
+      const ph = h - pad.t - pad.b;
+
+      const steps = 180;
+      let maxY = yMaxHint || 0;
+      const pts = [];
+      for (let i = 0; i <= steps; i++) {
+        const x = xMin + ((xMax - xMin) * i) / steps;
+        const y = fn(x);
+        pts.push({ x, y });
+        if (Number.isFinite(y) && y > maxY) maxY = y;
+      }
+      if (maxY <= 0) maxY = 1;
+
+      ctx.strokeStyle = gridCol;
+      ctx.lineWidth = 1;
+      for (let g = 0; g <= 4; g++) {
+        const gy = pad.t + (ph * g) / 4;
+        ctx.beginPath();
+        ctx.moveTo(pad.l, gy);
+        ctx.lineTo(pad.l + pw, gy);
+        ctx.stroke();
+      }
+
+      ctx.fillStyle = mutedCol;
+      ctx.font = '10px ui-monospace, "SF Mono", Menlo, monospace';
+      ctx.textAlign = "right";
+      ctx.fillText(fmt(maxY), pad.l - 5, pad.t + 8);
+      ctx.fillText("0", pad.l - 5, pad.t + ph);
+
+      ctx.textAlign = "left";
+      ctx.fillText(fmt(xMin), pad.l, h - 5);
+      ctx.textAlign = "right";
+      ctx.fillText(fmt(xMax), pad.l + pw, h - 5);
+
+      ctx.strokeStyle = textCol;
+      ctx.lineWidth = 1.75;
+      ctx.beginPath();
+      pts.forEach((p, idx) => {
+        const px = pad.l + ((p.x - xMin) / (xMax - xMin || 1)) * pw;
+        const py = pad.t + ph - (Math.max(0, p.y) / maxY) * ph;
+        if (idx === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      });
+      ctx.stroke();
+
+      const curY = fn(xCur);
+      const cx = pad.l + ((xCur - xMin) / (xMax - xMin || 1)) * pw;
+      const cy = pad.t + ph - (Math.max(0, curY) / maxY) * ph;
+
+      ctx.fillStyle = textCol;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 3.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function render() {
+      const res = solve();
+
+      el.rvcSlopeWrap.classList.toggle("disabled-field", state.mode === "lin");
+
+      el.pctSum.textContent = `${fmt(res.pctSum)}%`;
+      el.cEval.textContent = fmt(res.cTotal);
+
+      el.rvcOut.innerHTML = [
+        ["cmn", res.cmn],
+        ["edge scale", res.rvcS],
+        ["\u03BB", res.rvcLam],
+        ["bound", res.alpha]
+      ]
+        .map(([k, v]) => `<div class="kv"><span class="k">${k}</span><span class="v num">${fmt(v)}</span></div>`)
+        .join("");
+
+      el.dcOut.innerHTML = [
+        ["edge scale", res.dcS],
+        ["\u03BB", res.dcLam]
+      ]
+        .map(([k, v]) => `<div class="kv"><span class="k">${k}</span><span class="v num">${fmt(v)}</span></div>`)
+        .join("");
+
+      const rMaxReach = getRvcMaxR(state.mode, res.rvcS, res.rvcLam, res.alpha);
+      const rMax = Math.max(1, rMaxReach * 1.4 || 1.4);
+      el.rSlider.max = rMax.toFixed(4);
+      el.rSlider.step = (rMax / 200).toFixed(6);
+      if (state.R > rMax) state.R = rMax;
+      el.rSlider.value = state.R;
+
+      el.rVal.textContent = `R=${state.R.toFixed(2)} \u2192 ${fmt(res.rvcAtR)}`;
+      el.uVal.textContent = `U=${state.U.toFixed(2)} \u2192 ${fmt(res.dcAtU)}`;
+
+      drawCurve(
+        el.rvcCanvas,
+        (r) => evalRvc(r, state.mode, res.rvcS, res.rvcLam, res.alpha),
+        0,
+        rMax,
+        state.R,
+        res.alpha
+      );
+
+      drawCurve(
+        el.dcCanvas,
+        (u) => evalDc(u, res.dcS, res.dcLam),
+        0,
+        1,
+        state.U,
+        res.dcS * (Math.exp(res.dcLam) - 1)
+      );
+    }
+
+    function bindSeg(id, key) {
+      const box = document.getElementById(id);
+      box.addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-val]");
+        if (!btn) return;
+        state[key] = btn.dataset.val;
+        box.querySelectorAll("button").forEach((b) => b.classList.toggle("active", b === btn));
+        render();
+      });
+    }
+
+    bindSeg("modeSeg", "mode");
+    bindSeg("rvcSlopeSeg", "rvcSlope");
+    bindSeg("dcSlopeSeg", "dcSlope");
+
+    ["tot", "pCmn", "pRvc", "pDc"].forEach((k) => {
+      el[k].addEventListener("input", () => {
+        state[k] = Number(el[k].value);
+        render();
+      });
+    });
+
+    el.rSlider.addEventListener("input", () => {
+      state.R = Number(el.rSlider.value);
+      render();
+    });
+
+    el.uSlider.addEventListener("input", () => {
+      state.U = Number(el.uSlider.value);
+      render();
+    });
+
+    el.themeBtn.addEventListener("click", () => {
+      state.theme = state.theme === "light" ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", state.theme);
+      el.themeBtn.textContent = state.theme === "light" ? "dark" : "light";
+      render();
+    });
+
+    window.addEventListener("resize", render);
+    render();
+  </script>
+</body>
+
+</html>
